@@ -1,0 +1,19 @@
+# Pre-existing drift when the guard landed (2026-12-05). Allowed until cleaned up; never add lines.
+# Format: <skia|split> <path>
+skia archive/apps/gosple/src/shell/components/RadiantSplash.tsx
+skia archive/apps/gosple/src/shell/shaders/lightRays.ts
+skia archive/apps/light-snake/src/shell/components/RadiantSplash.tsx
+skia archive/apps/light-snake/src/shell/shaders/lightRays.ts
+skia archive/apps/manna-catch/src/shell/components/RadiantSplash.tsx
+skia archive/apps/manna-catch/src/shell/shaders/lightRays.ts
+skia archive/apps/noah/src/shell/components/RadiantSplash.tsx
+skia archive/apps/noah/src/shell/shaders/lightRays.ts
+skia archive/apps/play/src/shell/components/RadiantSplash.tsx
+skia archive/apps/play/src/shell/shaders/lightRays.ts
+split archive/apps/gosple/src/shell/screens/RadiantSplashScreen.tsx
+split archive/apps/light-snake/src/shell/screens/RadiantSplashScreen.tsx
+split archive/apps/manna-catch/src/shell/screens/RadiantSplashScreen.tsx
+split archive/apps/noah/src/shell/screens/RadiantSplashScreen.tsx
+split archive/apps/play/app/index.tsx
+split archive/apps/play/app/splash.tsx
+split archive/apps/play/src/shell/screens/RadiantSplashScreen.tsx
