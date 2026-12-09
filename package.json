@@ -12,7 +12,8 @@
     "cap:build": "npm run build && npx cap sync",
     "cap:ios": "npm run build && npx cap sync && npx cap open ios",
     "cap:android": "npm run build && npx cap sync && npx cap open android",
-    "cap:sync": "npx cap sync"
+    "cap:sync": "npx cap sync",
+    "check:splash": "bash scripts/ffs-splash-guard.sh"
   },
   "dependencies": {
     "@capacitor/android": "^8.4.0",

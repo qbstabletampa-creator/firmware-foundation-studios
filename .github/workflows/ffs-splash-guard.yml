@@ -1,0 +1,17 @@
+# FFS LOCKED SPLASH guard: fails on any new @shopify/react-native-skia import or a
+# Platform.OS / Platform.select splash split (rule ffs-splash-lock, skill ffs-splash).
+# Grep only, no installs, runs in seconds. Same check locally: npm run check:splash
+name: ffs-splash-guard
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/ffs-splash-guard.sh
