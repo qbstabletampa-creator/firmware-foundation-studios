@@ -8,18 +8,38 @@
 # this guard. They are allowed until removed, nothing new may join them. When you
 # clean one up, delete its line. Run: npm run check:splash  (or bash this file).
 set -euo pipefail
-cd "$(git rev-parse --show-toplevel)"
+die() { echo "ffs-splash-guard: ERROR: $*" >&2; exit 2; }
+command -v git >/dev/null 2>&1 || die "git is not available"
+if ! root="$(git rev-parse --show-toplevel)"; then
+  die "cannot resolve Git worktree root"
+fi
+[ -n "$root" ] && cd -- "$root" || die "cannot enter Git worktree root"
+# Inspect the index/worktree explicitly; a broken repository is never a clean scan.
+git --no-optional-locks status --porcelain >/dev/null || die "cannot inspect Git worktree status"
+
+git_matches() {
+  local status
+  if git grep "$@"; then
+    return 0
+  else
+    status=$?
+    # grep's no-match status is expected; all other failures are fatal.
+    [ "$status" -eq 1 ] && return 0
+    die "git grep failed (exit $status); splash scan incomplete"
+  fi
+}
 
 baseline_file="scripts/ffs-splash-guard-baseline.txt"
 baseline=""
 [ -f "$baseline_file" ] && baseline="$(grep -v '^\s*#' "$baseline_file" | sed '/^\s*$/d' | tr -d '\r')"
 
-skia="$(git grep --untracked -l -E "['\"]@shopify/react-native-skia['\"/]" -- \
-  '*.ts' '*.tsx' '*.js' '*.jsx' '*.mjs' '*.cjs' ':!**/node_modules/**' || true)"
+skia="$(git_matches --untracked -l -E "['\"]@shopify/react-native-skia['\"/]" -- \
+  '*.ts' '*.tsx' '*.js' '*.jsx' '*.mjs' '*.cjs' ':!**/node_modules/**')"
 
-split="$(git grep --untracked -l -E "Platform\.(OS|select)" -- \
+split="$(git_matches --untracked -l -E "Platform\.(OS|select)" -- \
+  'app/index.tsx' 'app/splash.tsx' \
   '**/app/index.tsx' '**/app/splash.tsx' '**/*Splash*.tsx' '**/*Splash*.ts' \
-  '**/RayCanvas.tsx' '**/rayShaderSource.ts' ':!**/node_modules/**' || true)"
+  '**/RayCanvas.tsx' '**/rayShaderSource.ts' ':!**/node_modules/**')"
 
 fail=0
 report() { # kind, list
